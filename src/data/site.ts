@@ -72,7 +72,7 @@ export const sections = {
   ai: {
     eyebrow: 'AI-assisted engineering',
     title: 'AI in my workflow',
-    intro: 'I use AI tools across the development cycle, from the first plan to the documentation.',
+    intro: 'At BJIT I use Claude and GitHub Copilot every day, across all of my work: from the first plan to the final documentation.',
   },
   skills: {
     eyebrow: 'Toolbox',
