@@ -14,12 +14,25 @@ export const siteUrl = 'https://portfolio-nakibul-dev.vercel.app'
 
 /**
  * 3D object in the middle of the hero:
+ *  'system'      — a living system map: apps, services, AI, data and cloud working together
  *  'workstation' — a corner home office: shelves, whiteboard, 3 monitors, PC
  *  'workspace' — a developer typing at a desk with a monitor full of code
  *  'core'      — layered "architecture core" (concentric layers around a faceted core)
  *  'phone'     — the original floating smartphone
  */
-export const heroCenterpiece: 'workstation' | 'workspace' | 'core' | 'phone' = 'workstation'
+export const heroCenterpiece: 'system' | 'workstation' | 'workspace' | 'core' | 'phone' = 'system'
+
+/** Labels shown in the 'system' scene. Deliberately generic: concepts, not languages or tools. */
+export const systemMapLabels = {
+  app: { title: 'Apps', detail: 'Any platform' },
+  api: { title: 'Services', detail: 'APIs · Logic' },
+  ai: { title: 'AI', detail: 'Models · Agents' },
+  database: { title: 'Data', detail: 'Store · Query' },
+  cloud: { title: 'Cloud', detail: 'Deploy · Scale' },
+}
+
+/** Show the seated avatar in the workstation? false = an empty desk with the chair turned out. */
+export const heroShowPerson: boolean = false
 
 export const navItems = [
   { id: 'about', label: 'About' },

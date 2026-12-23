@@ -15,7 +15,7 @@ export const profile = {
   email: 'nakibhasan2711@gmail.com',
 
   /** Shown under your name in the hero. */
-  specialties: ['Software Engineering', 'Kotlin', 'Jetpack Compose', 'Clean Architecture'],
+  specialties: ['Software Engineering', 'System Design', 'API Integration', 'Clean Architecture'],
 
   /** One short paragraph for the hero. */
   intro:

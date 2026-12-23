@@ -1,8 +1,10 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowDown, ArrowRight, Minus, Plus, RotateCcw, Rotate3d } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { preload } from 'react-dom'
 import { experiences } from '../../data/experience'
 import { profile, socialLinks } from '../../data/profile'
+import { heroCenterpiece, heroShowPerson } from '../../data/site'
 import { hasWebGL } from '../../utils/device'
 import { resetView, zoomBy } from '../three/input'
 import { ErrorBoundary } from '../common/ErrorBoundary'
@@ -13,6 +15,15 @@ import { TypedName } from './TypedName'
 
 // three.js is code-split into its own chunk and loaded after first paint.
 const HeroScene = lazy(() => import('../three/HeroScene'))
+
+// Start the workstation's model downloads early, but only when they are actually shown.
+if (heroCenterpiece === 'workstation') {
+  preload('/models/gaming-chair.glb', { as: 'fetch', crossOrigin: 'anonymous' })
+  if (heroShowPerson) preload('/models/avatar.glb', { as: 'fetch', crossOrigin: 'anonymous' })
+}
+
+const stageLabel =
+  heroCenterpiece === 'system' ? '3D system map: apps exchanging data with services, AI, a database and the cloud' : '3D workstation'
 
 const ease = [0.16, 1, 0.3, 1] as const
 const item = {
@@ -126,7 +137,7 @@ export function Hero() {
         <div className="relative order-first lg:order-none">
           <div
             id="hero-stage"
-            aria-label="3D workstation — drag sideways to rotate, pinch or Ctrl + scroll to zoom"
+            aria-label={`${stageLabel} — drag sideways to rotate, pinch or Ctrl + scroll to zoom`}
             role="img"
             tabIndex={0}
             className="relative mx-auto h-[clamp(300px,92vw,520px)] w-full max-w-2xl cursor-grab touch-pan-y select-none active:cursor-grabbing lg:h-[min(74vh,660px)] lg:max-w-none"
@@ -149,7 +160,7 @@ export function Hero() {
                       <span className="absolute inset-2 animate-spin rounded-full border border-line/5 border-b-accent-soft/70 [animation-direction:reverse] [animation-duration:1.8s]" />
                       <span className="size-2 animate-[pulse-dot_1.6s_ease-in-out_infinite] rounded-full bg-accent" />
                     </span>
-                    <span className="font-mono text-[10px] tracking-[0.25em] text-fg-subtle uppercase">Loading workspace</span>
+                    <span className="font-mono text-[10px] tracking-[0.25em] text-fg-subtle uppercase">Loading scene</span>
                   </div>
                 </motion.div>
               )}

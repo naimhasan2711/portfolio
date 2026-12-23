@@ -21,7 +21,7 @@ An interactive, 3D personal portfolio, built with React, TypeScript and Three.js
 
 ## ✨ Highlights
 
-- **Interactive 3D workstation hero:** a developer at a desk with three monitors, a laptop, a glass-panel PC, a bookcase and a whiteboard. It's built entirely in code, with no 3D model files to download.
+- **Interactive 3D system map hero:** a request travels from the apps to services, AI, data and cloud, and the laptop and phone screens fill in when the answer returns. It's built entirely in code, with no 3D model files to download.
   - The centre monitor types Kotlin code live, and the right monitor streams a Gradle build and test run.
   - The developer's hands type with individually moving fingers; the coffee mug steams.
   - **Drag to rotate 360°**, and **pinch or Ctrl + scroll to zoom**. There are also +/−/reset buttons, and ←/→ and +/− keys work too.
@@ -84,7 +84,7 @@ src/
 ├── data/              ← all portfolio content (edit these)
 ├── components/
 │   ├── hero/          hero layout + WebGL fallback
-│   ├── three/         3D scene (workstation, materials, input, palette)
+│   ├── three/         3D scene (system map, workstation, materials, input, palette)
 │   ├── about/  experience/  projects/  skills/  android/
 │   ├── education/  achievements/  contact/  navigation/
 │   └── common/        reusable building blocks (Section, Reveal, TiltCard…)
@@ -117,7 +117,7 @@ All text lives in **`src/data/`**, so you rarely need to touch the components.
 **Tips**
 - **Add a project:** copy an entry in `projects.ts` and set `featured: true` for a large card. Add `link: 'https://…'` to show a "Visit project" button. Then add its `id` to the matching job's `projectIds` in `experience.ts`.
 - **Social links** (LinkedIn, GitHub, email) live in `socialLinks` in `profile.ts`.
-- **Switch the hero 3D object:** set `heroCenterpiece` in `site.ts` to `'workstation'` (the default), `'workspace'`, `'core'` or `'phone'`.
+- **Switch the hero 3D object:** set `heroCenterpiece` in `site.ts` to `'system'` (the default), `'workstation'`, `'workspace'`, `'core'` or `'phone'`.
 - **Reorder or remove sections:** edit the list in `src/App.tsx`.
 
 ## 🌐 Deployment

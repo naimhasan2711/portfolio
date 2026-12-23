@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from 'rea
 import * as THREE from 'three'
 import { ErrorBoundary } from '../common/ErrorBoundary'
 import { revealState } from './input'
+import { heroShowPerson } from '../../data/site'
 import { AvatarModel, type AvatarPose } from './AvatarModel'
 import { ChairModel } from './ChairModel'
 import { usePalette } from './palette'
@@ -22,7 +23,8 @@ import { Developer, Rod, STEAM_STOPS, useRadialTexture, useRoundedSlab, useWoodT
 type V3 = [number, number, number]
 
 /** Rotation that turns the chair model's seat toward the desk. */
-const CHAIR_YAW = Math.PI
+const CHAIR_YAW = heroShowPerson ? Math.PI : Math.PI - 0.6 // empty chair: turned out a little
+const CHAIR_Z = heroShowPerson ? 0.36 : 0.46
 
 const FLOOR_Y = -0.95
 const KEYS_Y = 0.05 // key tops (desk top + keyboard)
@@ -343,7 +345,7 @@ function drawWhiteboard(ctx: CanvasRenderingContext2D, w: number, h: number) {
   ctx.fillText('App flow v2', 350, 235)
 }
 
-function useCanvasTexture(width: number, height: number, draw: (ctx: CanvasRenderingContext2D, w: number, h: number) => void, deps: unknown[]) {
+export function useCanvasTexture(width: number, height: number, draw: (ctx: CanvasRenderingContext2D, w: number, h: number) => void, deps: unknown[]) {
   const texture = useMemo(() => {
     const cv = document.createElement('canvas')
     cv.width = width
@@ -440,7 +442,7 @@ function drawPlanks(ctx: CanvasRenderingContext2D, size: number, base: string, s
  * Glowing copper outline of the floor that rides the reveal's clip plane,
  * so the room looks "scanned" into existence from the floor up.
  */
-function ScanFrame({ w, d }: { w: number; d: number }) {
+export function ScanFrame({ w, d }: { w: number; d: number }) {
   const c = usePalette()
   const group = useRef<THREE.Group>(null)
   const fill = useRef<THREE.MeshBasicMaterial>(null)
@@ -1320,18 +1322,18 @@ export function Workstation({ shadows = false }: { shadows?: boolean }) {
       {/* real chair model (≈0.5 MB); the coded gaming chair is used only if it fails to load */}
       <ErrorBoundary fallback={<GamingChair />}>
         <>
-          <group position={[0.02, FLOOR_Y, 0.36]} rotation={[0, CHAIR_YAW, 0]}>
+          <group position={[0.02, FLOOR_Y, CHAIR_Z]} rotation={[0, CHAIR_YAW, 0]}>
             <ChairModel shadows={shadows} />
           </group>
         </>
       </ErrorBoundary>
       {/* the developer, seated at the keyboard (Developer faces −x, so turn it to face −z) */}
       {/* rigged avatar (≈0.5 MB), posed to sit and type; the coded developer is used only if it fails to load */}
-      <ErrorBoundary fallback={<CodedDeveloper />}>
-        <>
+      {heroShowPerson && (
+        <ErrorBoundary fallback={<CodedDeveloper />}>
           <AvatarModel pose={AVATAR_POSE} shadows={shadows} />
-        </>
-      </ErrorBoundary>
+        </ErrorBoundary>
+      )}
     </group>
   )
 }

@@ -1,4 +1,4 @@
-import { Canvas } from '@react-three/fiber'
+import { Canvas, invalidate } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { usePrefersReducedMotion } from '../../hooks/useMediaQuery'
 import { getDeviceTier, sceneQuality } from '../../utils/device'
@@ -44,6 +44,15 @@ export default function HeroScene({ onReady }: { onReady?: () => void }) {
       sceneStage.valid = false
     }
   }, [])
+
+  // Reduced motion renders on demand: ask for a frame when the visitor turns or zooms the scene.
+  useEffect(() => {
+    if (!reduced) return
+    const redraw = () => invalidate()
+    const events = ['pointermove', 'click', 'keydown', 'wheel', 'scroll', 'resize'] as const
+    events.forEach((e) => window.addEventListener(e, redraw, { passive: true }))
+    return () => events.forEach((e) => window.removeEventListener(e, redraw))
+  }, [reduced])
 
   // Stop rendering entirely once the hero is scrolled out of view.
   useEffect(() => {

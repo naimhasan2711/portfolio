@@ -6,6 +6,7 @@ import { heroCenterpiece } from '../../data/site'
 import type { SceneQuality } from '../../utils/device'
 import { revealState, sceneInput, sceneStage } from './input'
 import { useDisposable, usePalette } from './palette'
+import { SystemMap } from './SystemMap'
 import { Workspace } from './Workspace'
 import { Workstation } from './Workstation'
 
@@ -368,10 +369,18 @@ function Core() {
 
 /* ── Rig: composition, pointer, scroll & lighting ────────────── */
 
+/** Scenes on a floor: viewed from above, spun around their own centre, perfectly still until dragged. */
+const IS_ROOM = heroCenterpiece === 'workspace' || heroCenterpiece === 'workstation' || heroCenterpiece === 'system'
+/** Scenes that stay hidden until the build-up reveal starts. */
+const HAS_REVEAL = heroCenterpiece === 'workstation' || heroCenterpiece === 'system'
+
 /** Downward viewing angle for the room scenes (radians). Higher = more top-down. */
 const ROOM_PITCH = 0.36
 
 function Rig({ children, shadows }: { children: ReactNode; shadows: boolean }) {
+  // reduced motion renders on demand: no entrance, and frames only until the view settles
+  const reduced = useThree((s) => s.frameloop === 'demand')
+  const invalidate = useThree((s) => s.invalidate)
   const c = usePalette()
   const group = useRef<THREE.Group>(null)
   const device = useRef<THREE.Group>(null)
@@ -415,7 +424,7 @@ function Rig({ children, shadows }: { children: ReactNode; shadows: boolean }) {
       box.getCenter(ctr)
       // Spin around the model's own centre (not the group origin), so it stays put
       // while rotating; fit using the widest it can get at any angle (its diagonal).
-      const room = heroCenterpiece === 'workspace' || heroCenterpiece === 'workstation'
+      const room = IS_ROOM
       const spanW = room ? Math.hypot(s.x, s.z) : s.x
       footprint.current = { w: spanW, h: s.y, cx: room ? 0 : ctr.x, cy: ctr.y, pivotX: room ? ctr.x : 0, pivotZ: room ? ctr.z : 0 }
       measured.current = true
@@ -474,7 +483,7 @@ function Rig({ children, shadows }: { children: ReactNode; shadows: boolean }) {
     // entrance: built from the floor up while it grows and turns into place
     if (reveal.pending) {
       reveal.pending = false
-      intro.current = 0
+      intro.current = reduced ? 1 : 0
     } else if (intro.current >= 0 && intro.current < 1) {
       intro.current = Math.min(1, intro.current + Math.min(dt, 1 / 30) / 2.4) // capped step: no jumps after a long frame
     }
@@ -487,7 +496,7 @@ function Rig({ children, shadows }: { children: ReactNode; shadows: boolean }) {
     const sweep = Math.min(1, raw * 1.25)
     const level = reveal.minY - 0.05 + (reveal.maxY - reveal.minY + 0.1) * (1 - Math.pow(1 - sweep, 2))
     if (g) {
-      g.visible = intro.current >= 0 || heroCenterpiece !== 'workstation'
+      g.visible = intro.current >= 0 || !HAS_REVEAL
       // Turntable: rotation only around the vertical axis, driven by dragging.
       if (!sceneInput.dragging && Math.abs(sceneInput.spinVelocity) > 0.0001) {
         sceneInput.spin += sceneInput.spinVelocity * dt * 60 // glide after release
@@ -496,7 +505,7 @@ function Rig({ children, shadows }: { children: ReactNode; shadows: boolean }) {
       g.rotation.y += (sceneInput.spin + introSpin - g.rotation.y) * (1 - Math.pow(0.0001, dt))
       // Fixed viewing pitch (applied outside the spin, so the turntable stays level).
       // Objects above screen centre are seen from below, so add the angle to the camera.
-      const room = heroCenterpiece === 'workspace' || heroCenterpiece === 'workstation'
+      const room = IS_ROOM
       g.rotation.x = room ? ROOM_PITCH + Math.atan2(g.position.y, camera.position.z) : 0
       g.position.x += (baseX - g.position.x) * k
       g.position.y += (baseY + introDrop + scroll * 1.6 - g.position.y) * k
@@ -512,7 +521,7 @@ function Rig({ children, shadows }: { children: ReactNode; shadows: boolean }) {
     }
     if (device.current) {
       // The room scenes stay perfectly still (no sway or bob) — they only turn when dragged.
-      const still = heroCenterpiece === 'workspace' || heroCenterpiece === 'workstation'
+      const still = IS_ROOM
       device.current.rotation.y = still ? 0 : Math.sin(t * 0.35) * 0.35 - (heroCenterpiece === 'phone' ? 0.25 : 0)
       device.current.rotation.z = still ? 0 : Math.sin(t * 0.25) * 0.04
       device.current.position.y = still ? 0 : Math.sin(t * 0.8) * 0.06
@@ -524,6 +533,14 @@ function Rig({ children, shadows }: { children: ReactNode; shadows: boolean }) {
       light.current.position.y += (y * 3 - light.current.position.y) * k
     }
     camera.position.z = 8 + scroll * 1.2
+    if (reduced && g) {
+      const settled =
+        intro.current >= 1 &&
+        Math.abs(g.scale.x - baseScale) < 0.001 &&
+        Math.abs(g.position.x - baseX) + Math.abs(g.position.y - baseY - scroll * 1.6) < 0.002 &&
+        Math.abs(g.rotation.y - sceneInput.spin) < 0.001
+      if (!settled) invalidate()
+    }
   })
 
   return (
@@ -549,7 +566,9 @@ function Rig({ children, shadows }: { children: ReactNode; shadows: boolean }) {
       <group ref={group}>
         <group ref={device}>
           {/* the workstation appears in one piece once its models (avatar, chair) are loaded */}
-          {heroCenterpiece === 'workstation' ? (
+          {heroCenterpiece === 'system' ? (
+            <SystemMap still={reduced} />
+          ) : heroCenterpiece === 'workstation' ? (
             <Suspense fallback={null}>
               <Workstation shadows={shadows} />
             </Suspense>
@@ -610,14 +629,14 @@ export function SceneContents({ quality }: { quality: SceneQuality }) {
       <StudioEnvironment />
       <Rig shadows={quality.shadows}>
         {/* the workspace scene is calmer: no orbits or wireframe shapes, a quieter network */}
-        {heroCenterpiece !== 'workspace' && heroCenterpiece !== 'workstation' && (
+        {!IS_ROOM && (
           <>
             <Orbit radius={1.95} tilt={[1.25, 0.2, 0]} speed={0.5} color={c.accent} />
             <Orbit radius={2.4} tilt={[1.1, -0.5, 0.3]} speed={-0.32} color={c.accent2} />
             <FloatingShapes />
           </>
         )}
-        {heroCenterpiece !== 'workstation' && <NodeNetwork count={quality.nodes} subtle={heroCenterpiece === 'workspace'} />}
+        {!HAS_REVEAL && <NodeNetwork count={quality.nodes} subtle={heroCenterpiece === 'workspace'} />}
       </Rig>
       <Particles count={quality.particles} />
       <AdaptiveDpr />
