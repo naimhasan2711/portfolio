@@ -26,6 +26,22 @@ export const projects: Project[] = [
       'Led regular sync-ups with cross-functional teams including QA, UI/UX and backend, ensuring seamless collaboration and consistent feature delivery.',
       'Integrated Koin for dependency injection, along with Google Maps, Firebase, Retrofit, Room and the Navigation Component.',
     ],
+    caseStudy: {
+      problem: 'A commerce app has many moving parts. This one needed modules that stay separate and easy to maintain, with a UI that stays fast across a range of Android devices.',
+      decisions: [
+        { choice: 'MVVM with Clean Architecture', why: 'Separates concerns across modules, which makes the code easier to maintain.' },
+        { choice: 'Responsive XML layouts', why: 'One high-performance UI that is comfortable to use on many device sizes.' },
+        { choice: 'Koin for dependency injection', why: 'Wires the layers together without tying them to each other.' },
+        { choice: 'Regular cross-team sync-ups', why: 'I led sync-ups with QA, UI/UX and backend to keep feature delivery consistent.' },
+      ],
+      diagram: [
+        { nodes: [{ title: 'Presentation', detail: 'XML · MVVM · Navigation' }] },
+        { link: 'user actions', nodes: [{ title: 'Domain', detail: 'Clean Architecture', accent: true }] },
+        { link: 'wired with Koin', nodes: [{ title: 'Network', detail: 'Retrofit' }, { title: 'Local data', detail: 'Room' }, { title: 'Services', detail: 'Firebase · Google Maps' }] },
+      ],
+      results: [],
+      outcome: 'In active development since April 2025.',
+    },
   },
   {
     id: 'utility',
@@ -45,6 +61,23 @@ export const projects: Project[] = [
       'Integrated real-time location tracking and offline data caching to ensure uninterrupted usage in low-connectivity zones.',
       'Streamlined the UI using Jetpack Compose, enabling faster form input and enhanced usability for non-technical users.',
     ],
+    caseStudy: {
+      problem: 'Field agents recorded utility meter readings by hand. That led to reporting errors, and the app also had to work in low-connectivity zones.',
+      decisions: [
+        { choice: 'Cache data offline', why: 'Agents can keep working without interruption in low-connectivity zones.' },
+        { choice: 'Capture and sync automatically', why: 'Replaces manual steps, which is where reporting errors came from.' },
+        { choice: 'Track location in real time', why: 'GPS support is built in for agents working in the field.' },
+        { choice: 'Simple forms in Jetpack Compose', why: 'Faster input, and easier to use for people who are not technical.' },
+      ],
+      diagram: [
+        { nodes: [{ title: 'Field agent app', detail: 'Jetpack Compose' }, { title: 'Location', detail: 'GPS · Google Maps' }] },
+        { link: 'meter reading', nodes: [{ title: 'App logic', detail: 'MVVM · Hilt' }] },
+        { link: 'saved on the device', nodes: [{ title: 'Offline cache', detail: 'Room', accent: true }] },
+        { link: 'synced', nodes: [{ title: 'Remote services', detail: 'Retrofit · Firebase' }] },
+      ],
+      results: [{ value: '60%', label: 'Fewer reporting errors' }],
+      outcome: 'Operational efficiency also improved across multiple departments. I broke the business and technical requirements down into work items and milestones before development.',
+    },
   },
   {
     id: 'business',
@@ -63,6 +96,26 @@ export const projects: Project[] = [
       'Coordinated across QA, design and backend teams to ensure on-time delivery with 98% test coverage.',
       'Increased internal user productivity by 35% through intuitive workflows and smart notifications.',
     ],
+    caseStudy: {
+      problem: 'Team collaboration, task tracking and reporting had to work together in one tool, built from scratch and able to keep growing release after release.',
+      decisions: [
+        { choice: 'Design for scale from day one', why: 'A scalable architecture meant major features could be added over several releases.' },
+        { choice: 'Clean Architecture with Hilt', why: 'Clear boundaries between layers, with dependencies supplied from outside.' },
+        { choice: 'Smart notifications', why: 'Together with intuitive workflows, they helped people get more done.' },
+        { choice: 'QA, design and backend in step', why: 'I coordinated across the teams to deliver on time with high test coverage.' },
+      ],
+      diagram: [
+        { nodes: [{ title: 'Collaboration', detail: 'feature' }, { title: 'Tasks', detail: 'feature' }, { title: 'Reporting', detail: 'feature' }] },
+        { link: 'Jetpack Compose UI', nodes: [{ title: 'Shared core', detail: 'Clean Architecture · Hilt', accent: true }] },
+        { link: 'data & notifications', nodes: [{ title: 'Services', detail: 'Firebase' }] },
+      ],
+      results: [
+        { value: '35%', label: 'Higher user productivity' },
+        { value: '10+', label: 'Major features over 4 releases' },
+        { value: '98%', label: 'Test coverage' },
+      ],
+      outcome: 'I led development from the first architecture decisions through all four releases.',
+    },
   },
   {
     id: 'entertainment',

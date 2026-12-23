@@ -34,6 +34,16 @@ export interface Experience {
 /** Abstract visual drawn for a project (there are no real screenshots). */
 export type ProjectMotif = 'commerce' | 'meter' | 'business' | 'map' | 'health' | 'voucher'
 
+/** A deeper write-up, shown when the project is opened. Facts must match the project's points. */
+export interface CaseStudy {
+  problem: string
+  decisions: { choice: string; why: string }[]
+  /** Architecture, top to bottom. `link` labels the line coming from the row above. */
+  diagram: { link?: string; nodes: { title: string; detail: string; accent?: boolean }[] }[]
+  results: Stat[]
+  outcome: string
+}
+
 export interface Project {
   id: string
   name: string
@@ -46,6 +56,7 @@ export interface Project {
   technologies: string[]
   points: string[]
   highlight?: Stat
+  caseStudy?: CaseStudy
   link?: string
 }
 

@@ -39,6 +39,7 @@ export const navItems = [
   { id: 'android', label: 'Mobile' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
+  { id: 'ai', label: 'AI' },
   { id: 'skills', label: 'Skills' },
   { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
@@ -66,7 +67,12 @@ export const sections = {
   projects: {
     eyebrow: 'Selected work',
     title: 'Projects',
-    intro: 'Products I’ve architected and delivered.',
+    intro: 'Products I’ve architected and delivered. Open the first three for the full case study.',
+  },
+  ai: {
+    eyebrow: 'AI-assisted engineering',
+    title: 'AI in my workflow',
+    intro: 'I use AI tools across the development cycle, from the first plan to the documentation.',
   },
   skills: {
     eyebrow: 'Toolbox',

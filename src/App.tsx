@@ -1,6 +1,7 @@
 import { MotionConfig } from 'motion/react'
 import { About } from './components/about/About'
 import { Leadership } from './components/achievements/Leadership'
+import { AiSection } from './components/ai/AiSection'
 import { AndroidSection } from './components/android/AndroidSection'
 import { CursorGlow, ScrollProgress } from './components/common/Ambient'
 import { Footer } from './components/common/Footer'
@@ -29,6 +30,7 @@ export default function App() {
         <AndroidSection />
         <Experience />
         <Projects />
+        <AiSection />
         <Skills />
         <Leadership />
         <Education />

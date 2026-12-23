@@ -7,6 +7,7 @@ import { Chip } from '../common/Chip'
 import { Reveal, RevealItem } from '../common/Reveal'
 import { Section } from '../common/Section'
 import { TiltCard } from '../common/TiltCard'
+import { CaseStudyView } from './CaseStudyView'
 import { ProjectArt } from './ProjectArt'
 
 const period = (p: Project) => `${p.start} – ${p.end}`
@@ -83,7 +84,7 @@ function FeaturedCard({ project: p, onOpen }: { project: Project; onOpen: () => 
             className="mt-6 inline-flex items-center gap-2 self-start text-sm font-medium text-accent-soft after:absolute after:inset-0 after:content-[''] hover:text-accent"
             aria-haspopup="dialog"
           >
-            View details <ArrowUpRight size={15} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            {p.caseStudy ? 'Read case study' : 'View details'} <ArrowUpRight size={15} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             <span className="sr-only">about {p.name}</span>
           </button>
         </div>
@@ -169,18 +170,22 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
               <X size={18} />
             </button>
             <div className="absolute right-6 bottom-5 left-6">
-              <p className="font-mono text-[11px] tracking-wide text-accent">{p.company}</p>
+              <p className="font-mono text-[11px] tracking-wide text-accent">
+                {p.company}
+                {p.caseStudy && ' · Case study'}
+              </p>
               <h3 id="project-dialog-title" className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
                 {p.name}
               </h3>
             </div>
           </div>
 
-          <div className="overflow-y-auto p-6 sm:p-8">
+          {/* key: start at the top each time a different project opens */}
+          <div key={p.id} className="overflow-y-auto p-6 sm:p-8">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <p className="max-w-md text-[15px] leading-relaxed text-fg-muted">{p.tagline}</p>
               <div className="flex gap-3">
-                {p.highlight && (
+                {p.highlight && !p.caseStudy && (
                   <div className="rounded-xl border border-accent/25 bg-accent/[0.06] px-4 py-2.5">
                     <p className="text-xl leading-none font-semibold">{p.highlight.value}</p>
                     <p className="mt-1 text-[11px] text-fg-muted">{p.highlight.label}</p>
@@ -190,15 +195,21 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
             </div>
             <p className="mt-4 font-mono text-xs text-fg-subtle">{period(p)}</p>
 
-            <h4 className="mt-8 font-mono text-[11px] tracking-[0.18em] text-fg-subtle uppercase">What I did</h4>
-            <ul className="mt-4 space-y-3">
-              {p.points.map((pt) => (
-                <li key={pt} className="flex gap-3 text-sm leading-relaxed text-fg-muted">
-                  <span aria-hidden="true" className="mt-2 size-1 shrink-0 rounded-full bg-accent" />
-                  {pt}
-                </li>
-              ))}
-            </ul>
+            {p.caseStudy ? (
+              <CaseStudyView study={p.caseStudy} />
+            ) : (
+              <>
+                <h4 className="mt-8 font-mono text-[11px] tracking-[0.18em] text-fg-subtle uppercase">What I did</h4>
+                <ul className="mt-4 space-y-3">
+                  {p.points.map((pt) => (
+                    <li key={pt} className="flex gap-3 text-sm leading-relaxed text-fg-muted">
+                      <span aria-hidden="true" className="mt-2 size-1 shrink-0 rounded-full bg-accent" />
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
 
             <h4 className="mt-8 font-mono text-[11px] tracking-[0.18em] text-fg-subtle uppercase">Technologies</h4>
             <ul className="mt-3 flex flex-wrap gap-2">
