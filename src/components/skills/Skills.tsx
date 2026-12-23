@@ -46,7 +46,7 @@ export function Skills() {
               <div
                 role="group"
                 aria-labelledby={`skills-${g.id}`}
-                className="h-full rounded-2xl border border-line/[0.07] bg-line/[0.015] p-5 transition-colors duration-500 group-hover:border-accent/25"
+                className="surface h-full rounded-2xl border border-line/[0.07] bg-line/[0.015] p-5 transition-colors duration-500 group-hover:border-accent/25"
               >
                 <h3 id={`skills-${g.id}`} className="text-sm font-semibold text-fg">
                   {g.title}
@@ -64,7 +64,7 @@ export function Skills() {
                           className={`relative rounded-full border px-3 py-1.5 font-mono text-xs transition-all duration-300 ${
                             active
                               ? 'border-accent/60 bg-accent/12 text-accent-soft shadow-[0_0_20px_-4px_rgb(196_122_85/0.5)]'
-                              : 'border-line/10 bg-line/[0.02] text-fg-muted hover:-translate-y-px hover:border-line/25 hover:text-fg'
+                              : 'pill border-line/10 bg-line/[0.02] text-fg-muted hover:-translate-y-px hover:border-line/25 hover:text-fg'
                           }`}
                         >
                           {s}
@@ -98,7 +98,7 @@ export function Skills() {
                           <li key={u.kind + u.name}>
                             <a
                               href={u.href}
-                              className="group flex items-center justify-between gap-3 rounded-xl border border-line/[0.07] bg-line/[0.02] px-4 py-3 transition-colors hover:border-accent/30"
+                              className="surface-inset group flex items-center justify-between gap-3 rounded-xl border border-line/[0.07] bg-line/[0.02] px-4 py-3 transition-colors hover:border-accent/30"
                             >
                               <span className="min-w-0">
                                 <span className="block truncate text-sm font-medium text-fg">{u.name}</span>
@@ -136,7 +136,7 @@ function Constellation({ skill, usage }: { skill: string; usage: SkillUsage[] })
     return { u, x: 190 + Math.cos(a) * 125 * r, y: 90 + Math.sin(a) * 62 * r }
   })
   return (
-    <svg viewBox="0 0 380 180" className="block w-full border-b border-line/[0.06] bg-ink-950/40" aria-hidden="true">
+    <svg viewBox="0 0 380 180" className="edge block w-full border-b border-line/[0.06] bg-ink-950/40" aria-hidden="true">
       <defs>
         <pattern id="sk-grid" width="19" height="19" patternUnits="userSpaceOnUse">
           <path d="M19 0H0V19" fill="none" stroke="var(--line)" strokeOpacity="0.04" />

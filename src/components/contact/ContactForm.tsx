@@ -117,11 +117,11 @@ export function ContactForm() {
   }
 
   const input =
-    'w-full rounded-xl border bg-ink-950/50 px-4 py-3 text-[15px] text-fg placeholder:text-fg-subtle transition-colors duration-300 outline-none focus:border-accent/70 focus:bg-ink-950/70 focus-visible:outline-none'
+    'field w-full rounded-xl border bg-ink-950/50 px-4 py-3 text-[15px] text-fg placeholder:text-fg-subtle transition-colors duration-300 outline-none focus:border-accent/70 focus:bg-ink-950/70 focus-visible:outline-none'
   const border = (k: keyof Fields) => (errors[k] ? 'border-red-400/70' : 'border-line/[0.12] hover:border-line/25')
 
   return (
-    <form noValidate onSubmit={onSubmit} className="relative rounded-3xl border border-line/[0.1] bg-ink-850/95 p-5 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.45)] backdrop-blur-xl sm:p-7" aria-describedby={`${id}-status`}>
+    <form noValidate onSubmit={onSubmit} className="surface relative rounded-3xl border border-line/[0.1] bg-ink-850/95 p-5 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.45)] backdrop-blur-xl sm:p-7" aria-describedby={`${id}-status`}>
       <p className="font-mono text-[11px] tracking-[0.18em] text-fg-subtle uppercase">Send a message</p>
 
       <div className="mt-5 grid gap-4 sm:grid-cols-2">

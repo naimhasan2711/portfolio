@@ -19,7 +19,7 @@ export function Experience() {
     <Section id="experience" eyebrow={sections.experience.eyebrow} title={sections.experience.title} intro={sections.experience.intro}>
       <ol ref={listRef} className="relative">
         {/* timeline rail + scroll-linked progress */}
-        <div aria-hidden="true" className="absolute top-2 bottom-2 left-[7px] w-px bg-line/[0.08] md:left-[calc(11rem+7px)]" />
+        <div aria-hidden="true" className="rule absolute top-2 bottom-2 left-[7px] w-px bg-line/[0.08] md:left-[calc(11rem+7px)]" />
         <motion.div
           aria-hidden="true"
           style={{ scaleY: progress }}
@@ -68,7 +68,7 @@ function TimelineItem({ exp, index, open, onToggle }: { exp: ExperienceEntry; in
       <Reveal delay={0.05 * index} className="md:pl-10">
         <article
           className={`rounded-2xl border transition-[border-color,background-color] duration-500 ${
-            open ? 'border-line/[0.12] bg-line/[0.035]' : 'border-line/[0.06] bg-line/[0.015] hover:border-line/[0.1]'
+            open ? 'surface border-line/[0.12] bg-line/[0.035]' : 'surface border-line/[0.06] bg-line/[0.015] hover:border-line/[0.1]'
           }`}
         >
           <button
@@ -90,7 +90,7 @@ function TimelineItem({ exp, index, open, onToggle }: { exp: ExperienceEntry; in
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-fg-muted sm:text-[15px]">{exp.summary}</p>
             </div>
             <span
-              className={`mt-1 grid size-9 shrink-0 place-items-center rounded-full border border-line/10 text-fg-muted transition-transform duration-500 ${
+              className={`pill mt-1 grid size-9 shrink-0 place-items-center rounded-full border border-line/10 text-fg-muted transition-transform duration-500 ${
                 open ? 'rotate-180 text-accent' : ''
               }`}
             >
@@ -100,7 +100,7 @@ function TimelineItem({ exp, index, open, onToggle }: { exp: ExperienceEntry; in
           </button>
 
           {/* highlight stats — visible even when collapsed */}
-          <dl className="flex flex-wrap border-t border-line/[0.06]">
+          <dl className="edge flex flex-wrap border-t border-line/[0.06]">
             {exp.highlights.map((h) => (
               <div key={h.label} className="flex basis-1/2 flex-col-reverse px-5 py-4 sm:flex-1 sm:basis-0 sm:px-6">
                 <dt className="mt-0.5 text-[11px] leading-snug text-fg-subtle">{h.label}</dt>
@@ -120,7 +120,7 @@ function TimelineItem({ exp, index, open, onToggle }: { exp: ExperienceEntry; in
                 transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                 className="overflow-hidden"
               >
-                <div className="border-t border-line/[0.06] p-5 sm:p-6">
+                <div className="edge border-t border-line/[0.06] p-5 sm:p-6">
                   <h4 className="font-mono text-[11px] tracking-[0.18em] text-fg-subtle uppercase">Key contributions</h4>
                   <ul className="mt-4 space-y-3">
                     {exp.responsibilities.map((r) => (
@@ -151,7 +151,7 @@ function TimelineItem({ exp, index, open, onToggle }: { exp: ExperienceEntry; in
                               <a
                                 href={`#project-${p.id}`}
                                 className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm transition-colors duration-300 ${
-                                  usesHovered ? 'border-accent/40 bg-accent/[0.06] text-fg' : 'border-line/[0.07] text-fg-muted hover:border-line/15 hover:text-fg'
+                                  usesHovered ? 'border-accent/40 bg-accent/[0.06] text-fg' : 'pill border-line/[0.07] text-fg-muted hover:border-line/15 hover:text-fg'
                                 }`}
                               >
                                 <span className="font-medium">{p.name}</span>

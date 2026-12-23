@@ -9,7 +9,7 @@ function ColumnTitle({ children }: { children: string }) {
   return (
     <Reveal className="mb-5 flex items-center gap-4">
       <h3 className="font-mono text-xs tracking-[0.2em] text-fg-subtle uppercase">{children}</h3>
-      <span className="h-px flex-1 bg-line/[0.07]" aria-hidden="true" />
+      <span className="rule h-px flex-1 bg-line/[0.07]" aria-hidden="true" />
     </Reveal>
   )
 }
@@ -24,10 +24,10 @@ export function Education() {
             {education.map((e, i) => (
               <RevealItem key={e.institution} delay={0.06 * i}>
                 <TiltCard className="rounded-3xl" max={5}>
-                <div className="relative flex h-full flex-col gap-5 overflow-hidden rounded-3xl border border-line/[0.08] bg-line/[0.02] p-6 transition-colors duration-500 group-hover:border-accent/25 sm:flex-row sm:items-start sm:p-7">
+                <div className="surface relative flex h-full flex-col gap-5 overflow-hidden rounded-3xl border border-line/[0.08] bg-line/[0.02] p-6 transition-colors duration-500 group-hover:border-accent/25 sm:flex-row sm:items-start sm:p-7">
                 <div aria-hidden="true" className="absolute -top-16 -right-16 size-48 rounded-full bg-accent/[0.07] blur-3xl" />
                 {e.logo ? (
-                  <span className="tilt-pop relative grid size-20 shrink-0 place-items-center rounded-2xl border border-line/10 bg-line/[0.03] p-2.5 transition-transform duration-500 group-hover:scale-105">
+                  <span className="surface-inset tilt-pop relative grid size-20 shrink-0 place-items-center rounded-2xl border border-line/10 bg-line/[0.03] p-2.5 transition-transform duration-500 group-hover:scale-105">
                     <img
                       src={e.logo}
                       alt={`${e.institution} logo`}
@@ -35,11 +35,11 @@ export function Education() {
                       height={236}
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-full object-contain drop-shadow-[0_6px_14px_rgb(0_0_0/0.25)]"
+                      className="cutout h-full w-full object-contain drop-shadow-[0_6px_14px_rgb(0_0_0/0.25)]"
                     />
                   </span>
                 ) : (
-                  <span className="relative grid size-11 shrink-0 place-items-center rounded-xl border border-line/10 bg-line/[0.03] text-accent">
+                  <span className="surface-inset relative grid size-11 shrink-0 place-items-center rounded-xl border border-line/10 bg-line/[0.03] text-accent">
                     <GraduationCap size={20} aria-hidden="true" />
                   </span>
                 )}
@@ -74,9 +74,9 @@ export function Education() {
                   href={c.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex h-full items-start gap-4 rounded-3xl border border-line/[0.07] bg-line/[0.015] p-6 transition-colors duration-300 hover:border-accent/30 hover:bg-line/[0.03]"
+                  className="surface group flex h-full items-start gap-4 rounded-3xl border border-line/[0.07] bg-line/[0.015] p-6 transition-colors duration-300 hover:border-accent/30 hover:bg-line/[0.03]"
                 >
-                  <span className="tilt-pop grid size-11 shrink-0 place-items-center rounded-xl border border-line/10 bg-line/[0.03] text-cool transition-colors duration-300 group-hover:text-accent">
+                  <span className="surface-inset tilt-pop grid size-11 shrink-0 place-items-center rounded-xl border border-line/10 bg-line/[0.03] text-cool transition-colors duration-300 group-hover:text-accent">
                     <Award size={20} aria-hidden="true" />
                   </span>
                   <span className="min-w-0 flex-1">

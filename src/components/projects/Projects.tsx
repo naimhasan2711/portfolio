@@ -29,7 +29,7 @@ export function Projects() {
 
       <Reveal className="mt-14 mb-5 flex items-center gap-4">
         <h3 className="font-mono text-xs tracking-[0.2em] text-fg-subtle uppercase">More projects</h3>
-        <span className="h-px flex-1 bg-line/[0.07]" aria-hidden="true" />
+        <span className="rule h-px flex-1 bg-line/[0.07]" aria-hidden="true" />
       </Reveal>
       <ul className="grid gap-4 md:grid-cols-3">
         {others.map((p, i) => (
@@ -49,8 +49,8 @@ function FeaturedCard({ project: p, onOpen }: { project: Project; onOpen: () => 
   const extra = p.technologies.length - shown.length
   return (
     <TiltCard className="rounded-3xl">
-      <article className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-line/[0.08] bg-ink-900 transition-colors duration-500 group-hover:border-line/[0.16]">
-        <div className="relative aspect-[5/3] overflow-hidden border-b border-line/[0.06]">
+      <article className="surface relative flex h-full flex-col overflow-hidden rounded-3xl border border-line/[0.08] bg-ink-900 transition-colors duration-500 group-hover:border-line/[0.16]">
+        <div className="edge art relative aspect-[5/3] overflow-hidden border-b border-line/[0.06]">
           <ProjectArt motif={p.motif} className="transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.04]" />
           {p.highlight && (
             <div className="glass absolute bottom-3 left-3 rounded-xl px-3 py-2">
@@ -99,9 +99,9 @@ function CompactCard({ project: p, onOpen }: { project: Project; onOpen: () => v
       type="button"
       onClick={onOpen}
       aria-haspopup="dialog"
-      className="group flex h-full w-full items-stretch gap-4 rounded-2xl border border-line/[0.07] bg-line/[0.015] p-3 text-left transition-colors duration-300 hover:border-line/[0.15] hover:bg-line/[0.03]"
+      className="surface group flex h-full w-full items-stretch gap-4 rounded-2xl border border-line/[0.07] bg-line/[0.015] p-3 text-left transition-colors duration-300 hover:border-line/[0.15] hover:bg-line/[0.03]"
     >
-      <span className="relative w-24 shrink-0 overflow-hidden rounded-xl border border-line/[0.06] sm:w-28">
+      <span className="edge art relative w-24 shrink-0 overflow-hidden rounded-xl border border-line/[0.06] sm:w-28">
         <ProjectArt motif={p.motif} />
       </span>
       <span className="flex min-w-0 flex-1 flex-col justify-center py-1">
@@ -153,11 +153,11 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
       onClick={(e) => {
         if (e.target === e.currentTarget) ref.current?.close()
       }}
-      className="project-dialog m-auto max-h-[92dvh] w-[min(760px,calc(100vw-24px))] overflow-hidden rounded-3xl border border-line/10 bg-ink-900 p-0 text-fg backdrop:bg-ink-950/75 backdrop:backdrop-blur-md"
+      className="edge project-dialog m-auto max-h-[92dvh] w-[min(760px,calc(100vw-24px))] overflow-hidden rounded-3xl border border-line/10 bg-ink-900 p-0 text-fg backdrop:bg-ink-950/75 backdrop:backdrop-blur-md"
     >
       {p && (
         <div className="flex max-h-[92dvh] flex-col">
-          <div className="relative h-44 shrink-0 overflow-hidden border-b border-line/[0.06] sm:h-56">
+          <div className="edge art relative h-44 shrink-0 overflow-hidden border-b border-line/[0.06] sm:h-56">
             <ProjectArt motif={p.motif} />
             <div className="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/20 to-transparent" />
             <button

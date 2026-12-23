@@ -96,7 +96,7 @@ export function Hero() {
             {profile.specialties.map((s) => (
               <li
                 key={s}
-                className="rounded-md border border-line/10 bg-ink-950/60 px-2.5 py-1 font-mono text-[12px] text-fg-muted backdrop-blur-sm sm:text-[13px]"
+                className="pill-raised rounded-md border border-line/10 bg-ink-950/60 px-2.5 py-1 font-mono text-[12px] text-fg-muted backdrop-blur-sm sm:text-[13px]"
               >
                 {s}
               </li>
@@ -124,7 +124,7 @@ export function Hero() {
                   href={l.href}
                   aria-label={l.label}
                   {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="grid size-11 place-items-center rounded-full border border-line/10 bg-line/[0.02] text-fg-muted transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:text-accent"
+                  className="pill-raised grid size-11 place-items-center rounded-full border border-line/10 bg-line/[0.02] text-fg-muted transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:text-accent"
                 >
                   <Icon name={l.icon} size={17} />
                 </a>
@@ -171,7 +171,7 @@ export function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: modelReady ? 1 : 0 }}
               transition={{ delay: 0.8, duration: 0.8 }}
-              className="pointer-events-none absolute bottom-1 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-line/10 bg-ink-950/60 px-3 py-1 whitespace-nowrap font-mono text-[10px] tracking-[0.16em] text-fg-subtle uppercase backdrop-blur-sm lg:top-4 lg:bottom-auto"
+              className="pill-raised pointer-events-none absolute bottom-1 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-line/10 bg-ink-950/60 px-3 py-1 whitespace-nowrap font-mono text-[10px] tracking-[0.16em] text-fg-subtle uppercase backdrop-blur-sm lg:top-4 lg:bottom-auto"
             >
               <Rotate3d size={12} aria-hidden="true" className="text-accent" /> Drag to rotate · pinch to zoom
             </motion.p>
@@ -196,7 +196,7 @@ export function Hero() {
                   onClick={b.onClick}
                   aria-label={b.label}
                   title={b.label}
-                  className="grid size-9 place-items-center rounded-full border border-line/10 bg-ink-950/60 text-fg-muted backdrop-blur-sm transition-colors hover:border-accent/40 hover:text-accent"
+                  className="pill-raised grid size-9 place-items-center rounded-full border border-line/10 bg-ink-950/60 text-fg-muted backdrop-blur-sm transition-colors hover:border-accent/40 hover:text-accent"
                 >
                   {b.icon}
                 </button>

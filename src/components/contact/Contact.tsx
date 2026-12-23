@@ -27,7 +27,7 @@ export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative py-20 md:py-28">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-        <div className="relative overflow-hidden rounded-[2rem] border border-line/[0.08] bg-ink-900">
+        <div className="surface surface-panel relative overflow-hidden rounded-[2rem] border border-line/[0.08] bg-ink-900">
           <SignalNetwork />
           <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(80%_90%_at_0%_100%,color-mix(in_oklab,var(--bg-2)_96%,transparent),transparent_75%)]" />
 
@@ -36,7 +36,7 @@ export function Contact() {
               <SectionHeading id="contact" eyebrow={sections.contact.eyebrow} title={sections.contact.title} intro={sections.contact.intro} />
 
               <Reveal className="-mt-4 md:-mt-8">
-                <div className="flex items-center justify-between gap-3 rounded-2xl border border-line/[0.08] bg-ink-950/40 px-4 py-3 sm:px-5">
+                <div className="surface-raised flex items-center justify-between gap-3 rounded-2xl border border-line/[0.08] bg-ink-950/40 px-4 py-3 sm:px-5">
                   <div className="min-w-0">
                     <p className="font-mono text-[10px] tracking-[0.18em] text-fg-subtle uppercase">Email</p>
                     <a href={`mailto:${profile.email}`} className="block truncate text-base font-medium text-fg hover:text-accent">
@@ -46,7 +46,7 @@ export function Contact() {
                   <button
                     type="button"
                     onClick={copyEmail}
-                    className="grid size-10 shrink-0 place-items-center rounded-full border border-line/10 text-fg-muted transition-colors hover:border-accent/40 hover:text-accent"
+                    className="pill grid size-10 shrink-0 place-items-center rounded-full border border-line/10 text-fg-muted transition-colors hover:border-accent/40 hover:text-accent"
                     aria-label={copied ? 'Email address copied' : 'Copy email address'}
                   >
                     {copied ? <Check size={16} /> : <Copy size={16} />}

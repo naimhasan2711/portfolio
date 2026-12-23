@@ -121,17 +121,17 @@ export function AndroidSection() {
               </span>
             ))}
 
-            <div className="relative z-10 h-[520px] w-[258px] rounded-[44px] border border-line/15 bg-gradient-to-b from-ink-700 to-ink-850 p-[9px] shadow-[0_40px_120px_-20px_rgb(196_122_85/0.25),inset_0_0_0_1px_color-mix(in_oklab,var(--line)_4%,transparent)] max-sm:h-[480px] max-sm:w-[238px]">
+            <div className="device relative z-10 h-[520px] w-[258px] rounded-[44px] border border-line/15 bg-gradient-to-b from-ink-700 to-ink-850 p-[9px] shadow-[0_40px_120px_-20px_rgb(196_122_85/0.25),inset_0_0_0_1px_color-mix(in_oklab,var(--line)_4%,transparent)] max-sm:h-[480px] max-sm:w-[238px]">
               {/* side buttons */}
-              <span aria-hidden="true" className="absolute top-28 -right-[3px] h-14 w-[3px] rounded-r bg-ink-600" />
-              <span aria-hidden="true" className="absolute top-48 -right-[3px] h-9 w-[3px] rounded-r bg-ink-600" />
+              <span aria-hidden="true" className="device-part absolute top-28 -right-[3px] h-14 w-[3px] rounded-r bg-ink-600" />
+              <span aria-hidden="true" className="device-part absolute top-48 -right-[3px] h-9 w-[3px] rounded-r bg-ink-600" />
 
               <div className="relative flex h-full flex-col overflow-hidden rounded-[36px] bg-ink-950">
                 <div aria-hidden="true" className="bg-grid absolute inset-0 opacity-30" />
                 {/* status bar */}
                 <div className="relative flex items-center justify-between px-6 pt-4 pb-2 font-mono text-[10px] text-fg-subtle">
                   <span>{androidLanguages.join(' · ')}</span>
-                  <span aria-hidden="true" className="absolute top-3.5 left-1/2 size-3 -translate-x-1/2 rounded-full bg-ink-800" />
+                  <span aria-hidden="true" className="device-part absolute top-3.5 left-1/2 size-3 -translate-x-1/2 rounded-full bg-ink-800" />
                   <span aria-hidden="true" className="flex items-center gap-1">
                     <span className="h-2 w-3 rounded-[2px] border border-fg-subtle/70" />
                   </span>
@@ -160,7 +160,7 @@ export function AndroidSection() {
                             initial={{ opacity: 0, x: -8 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: 0.06 * i + 0.1 }}
-                            className="flex items-center gap-3 rounded-xl border border-line/[0.07] bg-line/[0.03] px-3 py-2.5"
+                            className="surface-inset flex items-center gap-3 rounded-xl border border-line/[0.07] bg-line/[0.03] px-3 py-2.5"
                           >
                             <span aria-hidden="true" className="grid size-6 place-items-center rounded-md bg-accent/12 font-mono text-[10px] text-accent">
                               {t.slice(0, 1)}
@@ -194,7 +194,7 @@ export function AndroidSection() {
                   animate={{ x: selected ? -14 : 0, opacity: selected ? 1 : 0.55 }}
                   transition={{ type: 'spring', stiffness: 260, damping: 26 }}
                   className={`rounded-xl border px-4 py-3 ${
-                    selected ? 'border-accent/40 bg-accent/[0.07]' : 'border-line/[0.06] bg-line/[0.02]'
+                    selected ? 'border-accent/40 bg-accent/[0.07]' : 'stack-card border-line/[0.06] bg-line/[0.02]'
                   }`}
                 >
                   <p className={`text-xs font-medium ${selected ? 'text-accent-soft' : 'text-fg-muted'}`}>{l.title}</p>

@@ -15,7 +15,7 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
         <h4 className={label}>Key decisions</h4>
         <ol className="mt-4 grid gap-3 sm:grid-cols-2">
           {study.decisions.map((d, i) => (
-            <li key={d.choice} className="rounded-2xl border border-line/[0.08] bg-line/[0.02] p-5">
+            <li key={d.choice} className="surface-inset rounded-2xl border border-line/[0.08] bg-line/[0.02] p-5">
               <span className="font-mono text-[11px] text-accent" aria-hidden="true">
                 0{i + 1}
               </span>
@@ -28,7 +28,7 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
 
       <section>
         <h4 className={label}>Architecture</h4>
-        <div className="bg-grid mt-4 rounded-2xl border border-line/[0.08] bg-ink-950/50 p-4 [background-size:28px_28px] sm:p-6">
+        <div className="edge bg-grid mt-4 rounded-2xl border border-line/[0.08] bg-ink-950/50 p-4 [background-size:28px_28px] sm:p-6">
           {study.diagram.map((row, i) => (
             <div key={row.nodes[0]?.title ?? i}>
               {i > 0 && <Connector label={row.link} />}
@@ -36,7 +36,7 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
                 {row.nodes.map((n) => (
                   <div
                     key={n.title}
-                    className={`rounded-xl border px-4 py-3 text-center ${n.accent ? 'border-accent/45 bg-accent/[0.1]' : 'border-line/[0.1] bg-ink-900'}`}
+                    className={`rounded-xl border px-4 py-3 text-center ${n.accent ? 'border-accent/45 bg-accent/[0.1]' : 'surface-raised border-line/[0.1] bg-ink-900'}`}
                   >
                     <p className="text-sm font-semibold text-fg">{n.title}</p>
                     <p className="mt-0.5 font-mono text-[11px] leading-snug text-fg-muted">{n.detail}</p>

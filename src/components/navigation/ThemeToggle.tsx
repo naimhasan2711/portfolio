@@ -10,10 +10,10 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
   return (
     <button
       type="button"
-      onClick={() => setTheme(next)}
+      onClick={(e) => setTheme(next, e.currentTarget)}
       aria-label={`Switch to ${next} theme`}
       title={`Switch to ${next} theme`}
-      className={`relative grid size-10 place-items-center overflow-hidden rounded-full border border-line/10 bg-line/[0.03] text-fg-muted transition-colors hover:border-accent/40 hover:text-accent ${className}`}
+      className={`pill-raised relative grid size-10 place-items-center overflow-hidden rounded-full border border-line/10 bg-line/[0.03] text-fg-muted transition-colors hover:border-accent/40 hover:text-accent ${className}`}
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span

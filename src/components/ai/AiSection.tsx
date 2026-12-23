@@ -31,7 +31,7 @@ export function AiSection() {
           return (
             <RevealItem key={u.id} delay={0.07 * i} className="h-full">
               <TiltCard className="rounded-2xl">
-                <div className="h-full rounded-2xl border border-line/[0.08] bg-ink-900 p-6 transition-colors duration-500 group-hover:border-accent/30">
+                <div className="surface h-full rounded-2xl border border-line/[0.08] bg-ink-900 p-6 transition-colors duration-500 group-hover:border-accent/30">
                   <span className="grid size-11 place-items-center rounded-xl border border-accent/25 bg-accent/[0.08] text-accent">
                     <Icon size={19} aria-hidden="true" />
                   </span>

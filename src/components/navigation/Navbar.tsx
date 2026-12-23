@@ -60,7 +60,7 @@ export function Navbar() {
 
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ${
-          scrolled || open ? 'border-b border-line/[0.06] bg-ink-950/70 backdrop-blur-xl' : 'border-b border-transparent'
+          scrolled || open ? 'edge border-b border-line/[0.06] bg-ink-950/70 backdrop-blur-xl' : 'border-b border-transparent'
         }`}
       >
         <nav aria-label="Primary" className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
@@ -153,7 +153,7 @@ export function Navbar() {
             <button
               ref={toggleRef}
               type="button"
-              className="grid size-11 place-items-center rounded-xl border border-line/10 bg-line/[0.03] text-fg md:hidden"
+              className="pill-raised grid size-11 place-items-center rounded-xl border border-line/10 bg-line/[0.03] text-fg md:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? 'Close menu' : 'Open menu'}
@@ -191,7 +191,7 @@ export function Navbar() {
                     href={`#${item.id}`}
                     onClick={() => setOpen(false)}
                     aria-current={active === item.id ? 'true' : undefined}
-                    className="flex items-baseline gap-4 border-b border-line/[0.06] py-4 text-3xl font-medium tracking-tight text-fg"
+                    className="edge flex items-baseline gap-4 border-b border-line/[0.06] py-4 text-3xl font-medium tracking-tight text-fg"
                   >
                     <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, '0')}</span>
                     {item.label}

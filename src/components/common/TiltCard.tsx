@@ -54,7 +54,7 @@ export function TiltCard({ children, className = '', max = 6, glare = true, lift
     <div className="h-full [perspective:1200px]" onPointerMove={onMove} onPointerEnter={enter} onPointerLeave={reset}>
       <motion.div
         style={enabled ? { rotateX: rx, rotateY: ry, z, transformStyle: 'preserve-3d' } : undefined}
-        className={`group relative h-full transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgb(0_0_0/0.55)] ${className}`}
+        className={`tilt-card group relative h-full transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgb(0_0_0/0.55)] ${className}`}
       >
         {enabled && (
           <motion.div

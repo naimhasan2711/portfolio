@@ -26,21 +26,27 @@
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #f3efe6;
-  --bg-2: #ebe5d9;
-  --card: #fbf8f2;
-  --border: #d9d0c2;
+  --bg: #f2ece1;           /* page: a step deeper, so cards can sit on top of it */
+  --bg-2: #fffdf9;         /* cards are lighter than the page, never darker */
+  --card: #fffdf9;
+  --border: #cfc1ad;
   --fg: #0b1117;
-  --fg-muted: #4b555d;
-  --fg-subtle: #6d757b;
-  --accent: #9c5737;
-  --accent-soft: #b8693f;
-  --accent-deep: #7d4329;
-  --cool: #5d6b75;
-  --on-accent: #fbf8f2;
+  --fg-muted: #444d55;
+  --fg-subtle: #5d656b;
+  --accent: #934e2e;
+  --accent-soft: #8a4423;
+  --accent-deep: #6f3a21;
+  --cool: #56636d;
+  --on-accent: #fffdf9;
   --line: #0b1117;
   --heading-from: #0b1117;
   --heading-to: #3a434b;
+  /* light surfaces (see "Light theme surfaces" below) */
+  --edge: #d9cdbb;         /* card outlines and dividers */
+  --edge-strong: #c2b19a;  /* outlines of small controls on hover */
+  --inset: #f8f3ea;        /* boxes and tags inside cards */
+  --shadow-card: 0 1px 2px rgb(74 48 28 / 0.06), 0 12px 30px -16px rgb(74 48 28 / 0.24);
+  --shadow-hover: 0 2px 4px rgb(74 48 28 / 0.07), 0 24px 44px -20px rgb(74 48 28 / 0.34);
 }
 
 /* ── Design tokens (Tailwind utilities read the palette above) ── */
@@ -168,7 +174,44 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
 }
 
-/* Smooth colour change while the theme toggles (class added briefly by useTheme) */
+/* ── Theme switch ──────────────────────────────────────────────
+   The new theme spreads out from the toggle with a soft edge.
+   Position and size are set by useTheme.ts. */
+@property --reveal {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes theme-reveal {
+  from { --reveal: 0px; }
+  to { --reveal: calc(var(--reveal-to) + 280px); }
+}
+
+.theme-switching::view-transition-old(root),
+.theme-switching::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.theme-switching::view-transition-new(root) {
+  mask-image: radial-gradient(
+    circle at var(--reveal-x) var(--reveal-y),
+    #000 max(0px, var(--reveal) - 280px),
+    transparent var(--reveal)
+  );
+  /* the short delay lets the 3D scene repaint first, so the motion itself never stutters */
+  animation: theme-reveal 0.85s cubic-bezier(0.4, 0.1, 0.25, 1) 0.18s both;
+}
+
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+/* Fallback for browsers without view transitions: fade the plain colours */
 .theme-transition,
 .theme-transition *,
 .theme-transition *::before,
@@ -260,4 +303,100 @@
 .tilt-pop {
   transform: translateZ(30px);
   transform-style: preserve-3d;
+}
+
+/* ── Light theme surfaces ──────────────────────────────────────
+   Dark cards stand out through faint light lines; on a cream page the
+   same lines disappear. So in light mode cards get a warm white fill, a
+   solid outline and a soft shadow. These classes do nothing in dark mode.
+     surface        card            surface-inset   box inside a card
+     surface-panel  large backdrop  surface-raised  white box on a tinted area
+     pill           tag / button    pill-raised     the same, on the page itself
+     edge / rule    border colour / 1px line        art  project artwork
+     device         phone mockup    stack-card      layer card beside it
+     cutout         shadow behind transparent images
+   ───────────────────────────────────────────────────────────── */
+[data-theme='light'] {
+  & .surface {
+    background-color: var(--card);
+    border-color: var(--edge);
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+  & .surface-warm {
+    background-image: linear-gradient(135deg, #f8e9de 0%, #fffdf9 62%);
+  }
+  & .surface-panel {
+    --bg-2: #ebe2d3;
+    background-color: var(--bg-2);
+  }
+  & .device {
+    background-image: linear-gradient(180deg, #4a535b, #20282f);
+    box-shadow: 0 40px 80px -30px rgb(74 48 28 / 0.45);
+  }
+  & .device-part {
+    background-color: #2b343c;
+  }
+  & .stack-card {
+    background-color: var(--card);
+    border-color: var(--edge);
+    opacity: 0.92 !important; /* dimming is set inline; cream needs less of it */
+  }
+  & .cutout {
+    filter: drop-shadow(0 5px 10px rgb(74 48 28 / 0.18));
+  }
+  & .surface-inset {
+    background-color: var(--inset);
+    border-color: var(--edge);
+  }
+  & .surface-raised {
+    background-color: var(--card);
+    border-color: var(--edge);
+  }
+  & .pill {
+    background-color: var(--inset);
+    border-color: var(--edge);
+  }
+  & .pill-raised {
+    background-color: var(--card);
+    border-color: var(--edge);
+  }
+  & .field {
+    background-color: var(--inset);
+  }
+  & .field:not([aria-invalid='true'], :focus) {
+    border-color: var(--edge-strong);
+  }
+  & .edge {
+    border-color: var(--edge);
+  }
+  & .rule {
+    background-color: var(--edge);
+  }
+  & .art {
+    --bg-2: #f7ece1;
+  }
+  & .glass {
+    background: color-mix(in oklab, var(--card) 88%, transparent);
+    border-color: var(--edge);
+  }
+  & .glass.rounded-3xl {
+    background: var(--card);
+    box-shadow: var(--shadow-card);
+  }
+
+  @media (hover: hover) {
+    & .group:hover > .surface,
+    & button.surface:hover,
+    & a.surface:hover {
+      border-color: color-mix(in oklab, var(--accent) 45%, var(--edge));
+      box-shadow: var(--shadow-hover);
+    }
+    & .tilt-card:hover {
+      box-shadow: none; /* the card itself carries the shadow */
+    }
+    & :is(a, button):is(.pill, .pill-raised, .surface-inset, .glass):hover {
+      border-color: color-mix(in oklab, var(--accent) 55%, var(--edge));
+    }
+  }
 }
