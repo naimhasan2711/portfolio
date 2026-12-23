@@ -4,8 +4,8 @@ import * as THREE from 'three'
 import { systemMapLabels } from '../../data/site'
 import { revealState } from './input'
 import { useDisposable, usePalette } from './palette'
-import { STEAM_STOPS, useRadialTexture, useRoundedRect, useRoundedSlab } from './Workspace'
-import { ScanFrame, useCanvasTexture } from './Workstation'
+import { ScanFrame } from './ScanFrame'
+import { SOFT_STOPS, useCanvasTexture, useRadialTexture, useRoundedRect, useRoundedSlab } from './shapes'
 
 /**
  * Living system map: Apps → Services → AI + Data + Cloud, and back.
@@ -161,7 +161,7 @@ function Board() {
   const slab = useRoundedSlab(BOARD.w, BOARD.d, 0.28, 0.08, 0.02)
   const trim = useRoundedSlab(BOARD.w + 0.03, BOARD.d + 0.03, 0.29, 0.012, 0.004)
   const top = useRoundedRect(BOARD.w - 0.06, BOARD.d - 0.06, 0.26)
-  const shadow = useRadialTexture(STEAM_STOPS)
+  const shadow = useRadialTexture(SOFT_STOPS)
   const texture = useCanvasTexture(
     1024,
     738,
@@ -468,7 +468,7 @@ function AiCore() {
   const net = useRef<THREE.Group>(null)
   const core = useRef<THREE.MeshStandardMaterial>(null)
   const halo = useRef<THREE.SpriteMaterial>(null)
-  const glowMap = useRadialTexture(STEAM_STOPS)
+  const glowMap = useRadialTexture(SOFT_STOPS)
   // shell edges plus spokes to the core
   const wires = useDisposable(() => {
     const shell = new THREE.IcosahedronGeometry(0.36, 0)
@@ -652,7 +652,7 @@ function Links() {
   const c = usePalette()
   const tubes = useMemo(() => LINK_IDS.map((id) => new THREE.TubeGeometry(LINKS[id], 40, 0.011, 8)), [])
   useEffect(() => () => tubes.forEach((g) => g.dispose()), [tubes])
-  const glowMap = useRadialTexture(STEAM_STOPS)
+  const glowMap = useRadialTexture(SOFT_STOPS)
   const packets = useRef<(THREE.Group | null)[]>([])
   useFrame(() => {
     TRIPS.forEach((trip, i) => {

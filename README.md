@@ -84,7 +84,7 @@ src/
 ├── data/              ← all portfolio content (edit these)
 ├── components/
 │   ├── hero/          hero layout + WebGL fallback
-│   ├── three/         3D scene (system map, workstation, materials, input, palette)
+│   ├── three/         3D scene (system map, shapes, input, palette)
 │   ├── about/  experience/  projects/  skills/  android/
 │   ├── education/  achievements/  contact/  navigation/
 │   └── common/        reusable building blocks (Section, Reveal, TiltCard…)
@@ -117,7 +117,7 @@ All text lives in **`src/data/`**, so you rarely need to touch the components.
 **Tips**
 - **Add a project:** copy an entry in `projects.ts` and set `featured: true` for a large card. Add `link: 'https://…'` to show a "Visit project" button. Then add its `id` to the matching job's `projectIds` in `experience.ts`.
 - **Social links** (LinkedIn, GitHub, email) live in `socialLinks` in `profile.ts`.
-- **Switch the hero 3D object:** set `heroCenterpiece` in `site.ts` to `'system'` (the default), `'workstation'`, `'workspace'`, `'core'` or `'phone'`.
+- **Switch the hero 3D object:** set `heroCenterpiece` in `site.ts` to `'system'` (the default), `'core'` or `'phone'`.
 - **Reorder or remove sections:** edit the list in `src/App.tsx`.
 
 ## 🌐 Deployment

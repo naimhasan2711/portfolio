@@ -29,6 +29,8 @@ export const profile = {
    * Set to undefined to hide it.
    */
   photo: '/portrait.webp' as string | undefined,
+  /** The same portrait at 480px wide, for phones and normal screens. */
+  photoSmall: '/portrait-480.webp' as string | undefined,
 
   /** Small round photo used in the navigation bar. Set to undefined to show the initials instead. */
   avatar: '/avatar.webp' as string | undefined,

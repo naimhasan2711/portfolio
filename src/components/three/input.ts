@@ -19,7 +19,7 @@ export const sceneInput = {
 
 /**
  * Entrance "build-up" reveal, shared between the rig (which drives it) and the
- * workstation (which draws the glowing scan frame on the rising clip plane).
+ * scene (which draws the glowing scan frame on the rising clip plane).
  */
 export const revealState = {
   /** World-space clip plane (everything above it is hidden). Null when inactive. */

@@ -1,5 +1,42 @@
 @import 'tailwindcss';
 
+/* ── Fonts (served from public/fonts; Latin characters only) ── */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/fonts/bricolage-grotesque.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/plus-jakarta-sans.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono.woff2') format('woff2');
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrument-serif.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrument-serif-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
 /* ── Theme palettes ────────────────────────────────────────────
    Change colours here. Dark is the default; light applies when the
    visitor flips the toggle (html[data-theme="light"]).
@@ -13,7 +50,7 @@
   --border: #29333c;       /* Border */
   --fg: #f3efe6;           /* Primary text */
   --fg-muted: #9da6ad;     /* Secondary text */
-  --fg-subtle: #6f7a83;
+  --fg-subtle: #828d96;
   --accent: #c47a55;       /* Copper accent */
   --accent-soft: #d99a78;  /* Copper light */
   --accent-deep: #9c5a3b;

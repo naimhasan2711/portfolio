@@ -1,5 +1,5 @@
 import { useFrame, useThree } from '@react-three/fiber'
-import { Suspense, useEffect, useMemo, useRef, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { heroCenterpiece } from '../../data/site'
@@ -7,8 +7,6 @@ import type { SceneQuality } from '../../utils/device'
 import { revealState, sceneInput, sceneStage } from './input'
 import { useDisposable, usePalette } from './palette'
 import { SystemMap } from './SystemMap'
-import { Workspace } from './Workspace'
-import { Workstation } from './Workstation'
 
 
 
@@ -369,15 +367,13 @@ function Core() {
 
 /* ── Rig: composition, pointer, scroll & lighting ────────────── */
 
-/** Scenes on a floor: viewed from above, spun around their own centre, perfectly still until dragged. */
-const IS_ROOM = heroCenterpiece === 'workspace' || heroCenterpiece === 'workstation' || heroCenterpiece === 'system'
-/** Scenes that stay hidden until the build-up reveal starts. */
-const HAS_REVEAL = heroCenterpiece === 'workstation' || heroCenterpiece === 'system'
+/** The system map stands on a board: viewed from above, spun around their own centre, perfectly still until dragged, and built up on entry. */
+const IS_ROOM = heroCenterpiece === 'system'
 
 /** Downward viewing angle for the room scenes (radians). Higher = more top-down. */
 const ROOM_PITCH = 0.36
 
-function Rig({ children, shadows }: { children: ReactNode; shadows: boolean }) {
+function Rig({ children, shadows, reflections }: { children: ReactNode; shadows: boolean; reflections: boolean }) {
   // reduced motion renders on demand: no entrance, and frames only until the view settles
   const reduced = useThree((s) => s.frameloop === 'demand')
   const invalidate = useThree((s) => s.invalidate)
@@ -438,14 +434,17 @@ function Rig({ children, shadows }: { children: ReactNode; shadows: boolean }) {
         const mats = Array.isArray(m.material) ? m.material : [m.material]
         mats.forEach((mat) => {
           mat.clippingPlanes = [reveal.plane]
+          // bare metal looks black with nothing to reflect
+          if (!reflections && mat instanceof THREE.MeshStandardMaterial) mat.metalness *= 0.2
           mat.needsUpdate = true
         })
       })
-      // compile every shader up front so the reveal never stalls on a blank frame
-      gl.compile(three, camera)
-      // start the entrance on the *next* frame (compiling makes this frame long)
-      reveal.pending = true
-      window.dispatchEvent(new Event('hero-model-ready'))
+      // Prepare every shader in the background, then start the entrance.
+      void gl.compileAsync(three, camera).then(() => {
+        reveal.pending = true
+        window.dispatchEvent(new Event('hero-model-ready'))
+        invalidate()
+      })
     }
   }
 
@@ -496,7 +495,7 @@ function Rig({ children, shadows }: { children: ReactNode; shadows: boolean }) {
     const sweep = Math.min(1, raw * 1.25)
     const level = reveal.minY - 0.05 + (reveal.maxY - reveal.minY + 0.1) * (1 - Math.pow(1 - sweep, 2))
     if (g) {
-      g.visible = intro.current >= 0 || !HAS_REVEAL
+      g.visible = intro.current >= 0 || !IS_ROOM
       // Turntable: rotation only around the vertical axis, driven by dragging.
       if (!sceneInput.dragging && Math.abs(sceneInput.spinVelocity) > 0.0001) {
         sceneInput.spin += sceneInput.spinVelocity * dt * 60 // glide after release
@@ -565,14 +564,7 @@ function Rig({ children, shadows }: { children: ReactNode; shadows: boolean }) {
       <pointLight ref={light} position={[2, 0, 3]} intensity={18} distance={9} color={c.accent} />
       <group ref={group}>
         <group ref={device}>
-          {/* the workstation appears in one piece once its models (avatar, chair) are loaded */}
-          {heroCenterpiece === 'system' ? (
-            <SystemMap still={reduced} />
-          ) : heroCenterpiece === 'workstation' ? (
-            <Suspense fallback={null}>
-              <Workstation shadows={shadows} />
-            </Suspense>
-          ) : heroCenterpiece === 'workspace' ? <Workspace shadows={shadows} /> : heroCenterpiece === 'core' ? <Core /> : <Device />}
+          {heroCenterpiece === 'system' ? <SystemMap still={reduced} /> : heroCenterpiece === 'core' ? <Core /> : <Device />}
         </group>
         {children}
       </group>
@@ -598,6 +590,33 @@ function AdaptiveDpr() {
   return null
 }
 
+/**
+ * three's studio room with its light "painted on" instead of calculated: it is only
+ * photographed once for the reflections, and the lit version takes far longer to prepare.
+ */
+function paintedRoom() {
+  const room = new RoomEnvironment()
+  const paint = (level: number) => new THREE.MeshBasicMaterial({ color: new THREE.Color(level, level, level) })
+  let walls = true // the first mesh is the room itself, seen from inside
+  room.traverse((o) => {
+    if (!(o instanceof THREE.Mesh)) return
+    const old = o.material as THREE.MeshLambertMaterial
+    if (walls) {
+      walls = false
+      // +x, -x, ceiling, floor, +z, -z
+      const faces = [1.1, 1.1, 1.9, 0.85, 1.1, 1.1].map(paint)
+      faces.forEach((m) => (m.side = THREE.BackSide))
+      o.material = faces
+    } else {
+      const glow = old.emissiveIntensity
+      o.material = paint(o instanceof THREE.InstancedMesh ? 0.8 : glow)
+    }
+    old.dispose()
+  })
+  room.children.filter((o) => o instanceof THREE.PointLight).forEach((l) => room.remove(l))
+  return room
+}
+
 /** Soft studio reflections for metals, glass and leather (no HDR file to download). */
 function StudioEnvironment() {
   const gl = useThree((s) => s.gl)
@@ -605,8 +624,8 @@ function StudioEnvironment() {
   const c = usePalette()
   useEffect(() => {
     const pmrem = new THREE.PMREMGenerator(gl)
-    const room = new RoomEnvironment()
-    const env = pmrem.fromScene(room, 0.04).texture
+    const room = paintedRoom()
+    const env = pmrem.fromScene(room, 0, 0.1, 100, { size: 128 }).texture
     scene.environment = env
     return () => {
       scene.environment = null
@@ -626,9 +645,9 @@ export function SceneContents({ quality }: { quality: SceneQuality }) {
   return (
     <>
       <fog attach="fog" args={[c.fog, 7, 20]} />
-      <StudioEnvironment />
-      <Rig shadows={quality.shadows}>
-        {/* the workspace scene is calmer: no orbits or wireframe shapes, a quieter network */}
+      {quality.reflections ? <StudioEnvironment /> : <hemisphereLight args={['#ffffff', '#cfc4b8', c.envIntensity * 3.4]} />}
+      <Rig shadows={quality.shadows} reflections={quality.reflections}>
+        {/* the system map is calmer: no orbits, wireframe shapes or network */}
         {!IS_ROOM && (
           <>
             <Orbit radius={1.95} tilt={[1.25, 0.2, 0]} speed={0.5} color={c.accent} />
@@ -636,7 +655,7 @@ export function SceneContents({ quality }: { quality: SceneQuality }) {
             <FloatingShapes />
           </>
         )}
-        {!HAS_REVEAL && <NodeNetwork count={quality.nodes} subtle={heroCenterpiece === 'workspace'} />}
+        {!IS_ROOM && <NodeNetwork count={quality.nodes} />}
       </Rig>
       <Particles count={quality.particles} />
       <AdaptiveDpr />

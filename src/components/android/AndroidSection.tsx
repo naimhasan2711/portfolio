@@ -191,7 +191,7 @@ export function AndroidSection() {
                 <motion.div
                   key={l.id}
                   style={{ rotateY: -7 }}
-                  animate={{ x: selected ? -14 : 0, opacity: selected ? 1 : 0.55 }}
+                  animate={{ x: selected ? -14 : 0, opacity: selected ? 1 : 0.9 }}
                   transition={{ type: 'spring', stiffness: 260, damping: 26 }}
                   className={`rounded-xl border px-4 py-3 ${
                     selected ? 'border-accent/40 bg-accent/[0.07]' : 'stack-card border-line/[0.06] bg-line/[0.02]'

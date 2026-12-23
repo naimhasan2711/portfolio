@@ -1,11 +1,10 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowDown, ArrowRight, Minus, Plus, RotateCcw, Rotate3d } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { preload } from 'react-dom'
 import { experiences } from '../../data/experience'
 import { profile, socialLinks } from '../../data/profile'
-import { heroCenterpiece, heroShowPerson } from '../../data/site'
-import { hasWebGL } from '../../utils/device'
+import { heroCenterpiece } from '../../data/site'
+import { afterPageLoad, hasWebGL } from '../../utils/device'
 import { resetView, zoomBy } from '../three/input'
 import { ErrorBoundary } from '../common/ErrorBoundary'
 import { Icon } from '../common/Icon'
@@ -16,14 +15,8 @@ import { TypedName } from './TypedName'
 // three.js is code-split into its own chunk and loaded after first paint.
 const HeroScene = lazy(() => import('../three/HeroScene'))
 
-// Start the workstation's model downloads early, but only when they are actually shown.
-if (heroCenterpiece === 'workstation') {
-  preload('/models/gaming-chair.glb', { as: 'fetch', crossOrigin: 'anonymous' })
-  if (heroShowPerson) preload('/models/avatar.glb', { as: 'fetch', crossOrigin: 'anonymous' })
-}
-
 const stageLabel =
-  heroCenterpiece === 'system' ? '3D system map: apps exchanging data with services, AI, a database and the cloud' : '3D workstation'
+  heroCenterpiece === 'system' ? '3D system map: apps exchanging data with services, AI, a database and the cloud' : '3D scene'
 
 const ease = [0.16, 1, 0.3, 1] as const
 const item = {
@@ -31,8 +24,23 @@ const item = {
   show: { opacity: 1, y: 0, transition: { duration: 0.9, ease } },
 }
 
+/** How long the intro text takes to fade in; the 3D scene starts after it. */
+const INTRO_MS = 900
+
 export function Hero() {
-  const [webgl] = useState(() => hasWebGL())
+  // null until the page has settled: the text comes first, then the 3D scene starts
+  const [webgl, setWebgl] = useState<boolean | null>(null)
+  useEffect(() => {
+    let timer = 0
+    const cancel = afterPageLoad(() => {
+      void import('../three/HeroScene') // download now, start once the text has faded in
+      timer = window.setTimeout(() => setWebgl(hasWebGL()), INTRO_MS)
+    })
+    return () => {
+      cancel()
+      window.clearTimeout(timer)
+    }
+  }, [])
   const [sceneReady, setSceneReady] = useState(false)
   // true once the 3D models have downloaded and the scene has appeared
   const [modelReady, setModelReady] = useState(false)
@@ -51,7 +59,7 @@ export function Hero() {
   return (
     <section id="top" aria-label="Introduction" className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-20 pb-12 sm:pt-24 lg:pb-16">
       <HeroBackdrop />
-      {webgl ? (
+      {webgl === null ? null : webgl ? (
         <ErrorBoundary fallback={fallback}>
           <Suspense fallback={null}>
             <motion.div
@@ -142,7 +150,7 @@ export function Hero() {
             tabIndex={0}
             className="relative mx-auto h-[clamp(300px,92vw,520px)] w-full max-w-2xl cursor-grab touch-pan-y select-none active:cursor-grabbing lg:h-[min(74vh,660px)] lg:max-w-none"
           />
-          {webgl && (
+          {webgl !== false && (
             <AnimatePresence>
               {!modelReady && (
                 <motion.div

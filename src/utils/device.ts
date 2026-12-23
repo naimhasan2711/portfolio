@@ -45,10 +45,29 @@ export interface SceneQuality {
   antialias: boolean
   /** Real-time soft shadows (desktop-class GPUs only). */
   shadows: boolean
+  /** Studio reflections on metal. Costly to prepare, so phones use simple lighting instead. */
+  reflections: boolean
 }
 
 export const sceneQuality: Record<DeviceTier, SceneQuality> = {
-  low: { particles: 350, nodes: 14, dpr: [1, 1], antialias: false, shadows: false },
-  mid: { particles: 700, nodes: 20, dpr: [1, 1.5], antialias: false, shadows: false },
-  high: { particles: 1400, nodes: 28, dpr: [1, 2], antialias: true, shadows: true },
+  low: { particles: 350, nodes: 14, dpr: [1, 1], antialias: false, shadows: false, reflections: false },
+  mid: { particles: 700, nodes: 20, dpr: [1, 1.5], antialias: false, shadows: false, reflections: false },
+  high: { particles: 1400, nodes: 28, dpr: [1, 2], antialias: true, shadows: true, reflections: true },
+}
+
+/** Runs `task` once the page has loaded and the browser has a quiet moment. Returns a cancel function. */
+export function afterPageLoad(task: () => void): () => void {
+  let idle = 0
+  let timer = 0
+  const queue = () => {
+    if ('requestIdleCallback' in window) idle = window.requestIdleCallback(task, { timeout: 1500 })
+    else timer = globalThis.setTimeout(task, 300) as unknown as number // Safari
+  }
+  if (document.readyState === 'complete') queue()
+  else window.addEventListener('load', queue, { once: true })
+  return () => {
+    window.removeEventListener('load', queue)
+    if (idle) window.cancelIdleCallback(idle)
+    if (timer) window.clearTimeout(timer)
+  }
 }

@@ -42,6 +42,8 @@ function Portrait() {
           {profile.photo && (
             <img
               src={profile.photo}
+              srcSet={profile.photoSmall ? `${profile.photoSmall} 480w, ${profile.photo} 760w` : undefined}
+              sizes="(min-width: 1024px) 260px, 60vw"
               alt={`Portrait of ${profile.name}`}
               width={760}
               height={1211}
@@ -60,7 +62,7 @@ function Portrait() {
                 {current.company} · since {current.start.split(' ').at(-1)}
               </p>
             </div>
-            <span className="flex shrink-0 items-center gap-1.5 rounded-full border border-accent/30 bg-accent/[0.08] px-2.5 py-1 font-mono text-[10px] tracking-wider text-accent uppercase">
+            <span className="flex shrink-0 items-center gap-1.5 rounded-full border border-accent/30 bg-accent/[0.08] px-2.5 py-1 font-mono text-[10px] tracking-wider text-accent-soft uppercase">
               <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
               Current
             </span>

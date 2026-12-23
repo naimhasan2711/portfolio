@@ -71,10 +71,13 @@ export default function HeroScene({ onReady }: { onReady?: () => void }) {
       <Canvas
         frameloop={frameloop}
         dpr={quality.dpr}
-        shadows={quality.shadows ? 'soft' : false}
+        shadows={quality.shadows ? 'percentage' : false}
         camera={{ position: [0, 0, 8], fov: 42, near: 0.1, far: 40 }}
         gl={{ antialias: quality.antialias, alpha: true, powerPreference: 'high-performance', stencil: false }}
-        onCreated={() => onReady?.()}
+        onCreated={({ gl }) => {
+          gl.debug.checkShaderErrors = import.meta.env.DEV // slow, and only useful while developing
+          onReady?.()
+        }}
         style={{ pointerEvents: 'none' }}
       >
         <SceneContents quality={quality} />
